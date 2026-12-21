@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "description": "A clean, modern notes sharing platform for students.",
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "concurrently -n web,api -c cyan,magenta \"vite\" \"npm:server\"",
     "dev:web": "vite",
