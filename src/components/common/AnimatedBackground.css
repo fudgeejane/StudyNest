@@ -1,0 +1,192 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   StudyNest — animated background
+   --------------------------------------------------------------------------
+   - Sits behind all app content (z-index: 0; app shell is z-index: 1).
+   - Only `transform` and `opacity` are animated, so it stays on the
+     compositor and runs smoothly on mid-range phones.
+   - Every loop is 56s or longer — slow and subtle, never distracting.
+   - Light-only palette (dark mode was removed).
+   - `prefers-reduced-motion: reduce` stops every animation.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.sn-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: layout paint style;
+
+  /* Light palette — low-opacity blue tints + a cool slate haze.
+     Kept light enough that muted text keeps ≥ 4.5:1 contrast on top. */
+  --sn-bg-1: rgba(96, 165, 250, 0.14);
+  --sn-bg-2: rgba(147, 197, 253, 0.08);
+  --sn-bg-3: rgba(148, 163, 184, 0.06);
+  --sn-bg-4: rgba(147, 197, 253, 0.08);
+  --sn-bg-grid: rgba(15, 23, 42, 0.05);
+  --sn-bg-beam: rgba(59, 130, 246, 0.04);
+}
+
+/* Faint dot-paper texture, fading out toward the edges. Static (no animation). */
+.sn-bg__grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--sn-bg-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.6;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 15%, transparent 78%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 15%, transparent 78%);
+}
+
+/* Soft radial glows. No CSS filter/blur — the radial gradient is already soft. */
+.sn-bg__orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.sn-bg__orb--1 {
+  width: 62vmax;
+  height: 62vmax;
+  top: -26vmax;
+  left: -20vmax;
+  background: radial-gradient(circle at 50% 50%, var(--sn-bg-1) 0%, transparent 68%);
+  animation: sn-drift-1 60s ease-in-out infinite;
+}
+
+.sn-bg__orb--2 {
+  width: 54vmax;
+  height: 54vmax;
+  top: 14%;
+  right: -26vmax;
+  background: radial-gradient(circle at 50% 50%, var(--sn-bg-2) 0%, transparent 68%);
+  animation: sn-drift-2 72s ease-in-out infinite;
+}
+
+.sn-bg__orb--3 {
+  width: 58vmax;
+  height: 58vmax;
+  bottom: -30vmax;
+  left: -14vmax;
+  background: radial-gradient(circle at 50% 50%, var(--sn-bg-3) 0%, transparent 68%);
+  animation: sn-drift-3 66s ease-in-out infinite;
+}
+
+.sn-bg__orb--4 {
+  width: 34vmax;
+  height: 34vmax;
+  top: -10vmax;
+  right: 6vmax;
+  background: radial-gradient(circle at 50% 50%, var(--sn-bg-4) 0%, transparent 68%);
+  animation: sn-drift-4 56s ease-in-out infinite;
+}
+
+/* One very faint diagonal shaft of warm light that sways slowly. */
+.sn-bg__beam {
+  position: absolute;
+  top: -35%;
+  left: 50%;
+  width: 64vmax;
+  height: 170vmax;
+  margin-left: -32vmax;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--sn-bg-beam) 42%,
+    var(--sn-bg-beam) 58%,
+    transparent 100%
+  );
+  opacity: 0.8;
+  will-change: transform;
+  transform: rotate(14deg) translate3d(0, 0, 0);
+  animation: sn-beam-sway 90s ease-in-out infinite;
+}
+
+@keyframes sn-drift-1 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(9vmax, 6vmax, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes sn-drift-2 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-8vmax, -5vmax, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sn-drift-3 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(7vmax, -6vmax, 0) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes sn-drift-4 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(-6vmax, 7vmax, 0) scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes sn-beam-sway {
+  0%,
+  100% {
+    transform: rotate(14deg) translate3d(-5vmax, 0, 0);
+  }
+  50% {
+    transform: rotate(14deg) translate3d(5vmax, 0, 0);
+  }
+}
+
+/* Phones: drop the least visible layers to save GPU work. */
+@media (max-width: 640px) {
+  .sn-bg__orb--4,
+  .sn-bg__beam {
+    display: none;
+  }
+
+  .sn-bg__grid {
+    background-size: 20px 20px;
+  }
+}
+
+/* Accessibility: stop all motion, keep a calm static wash. */
+@media (prefers-reduced-motion: reduce) {
+  .sn-bg__orb,
+  .sn-bg__beam {
+    animation: none !important;
+  }
+
+  .sn-bg__beam {
+    display: none;
+  }
+
+  .sn-bg__orb {
+    opacity: 0.9;
+  }
+}

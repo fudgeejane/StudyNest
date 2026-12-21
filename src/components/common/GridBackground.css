@@ -1,0 +1,55 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   GridBackground — fixed, full-viewport line grid + drifting pixel clouds
+   behind the landing page.
+   --------------------------------------------------------------------------
+   - Mounted in Landing.jsx, so it only exists on "/" (never on login,
+     register, browse or other routes).
+   - Fixed to the viewport, so it never scrolls with the page.
+   - `.grid-bg__lines` is a pure CSS grid of thin horizontal/vertical lines.
+   - `.grid-bg__clouds` is the PixelClouds <canvas>: faint square-pixel
+     clouds that drift slowly across the viewport (static under reduced
+     motion).
+   - The theme background colour on <html> shows through the open cells.
+   ────────────────────────────────────────────────────────────────────────── */
+
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+
+  /* Light theme: blue grid lines. Alphas are kept low enough that
+     muted text on top still clears 4.5:1. */
+  --grid-size: 46px;
+  --grid-line: rgba(59, 130, 246, 0.05);
+}
+
+.grid-bg__lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-repeat: repeat;
+}
+
+/* PixelClouds canvas: full-viewport, crisp square blocks, click-through. */
+.grid-bg__clouds {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+/* Phones: a slightly tighter grid so several cells are always visible. */
+@media (max-width: 640px) {
+  .grid-bg {
+    --grid-size: 36px;
+  }
+}

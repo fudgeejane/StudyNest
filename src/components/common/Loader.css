@@ -1,0 +1,85 @@
+.studynest-loader {
+  --loader-background: hsl(var(--background, 0 0% 100%));
+  --loader-foreground: hsl(var(--foreground, 0 0% 8%));
+  --loader-track: #e4e7ec;
+  --loader-fill: hsl(var(--primary, 217 91% 53%));
+
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--loader-background);
+  color: var(--loader-foreground);
+}
+
+.dark .studynest-loader {
+  --loader-background: hsl(var(--background, 0 0% 6.27%));
+  --loader-foreground: hsl(var(--foreground, 0 0% 96.08%));
+  --loader-track: #2a2a2a;
+}
+
+.studynest-loader__mascot {
+  display: block;
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  transform-origin: center;
+  animation: studynest-loader-bob 1.4s ease-in-out infinite alternate;
+}
+
+.studynest-loader__label {
+  margin: 20px 0 0;
+  color: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.studynest-loader__track {
+  width: 200px;
+  height: 10px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: var(--loader-track);
+}
+
+.studynest-loader__segment {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--loader-fill);
+  animation: studynest-loader-slide 2.4s linear infinite;
+}
+
+@keyframes studynest-loader-bob {
+  from {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  to {
+    transform: translateY(-18px) rotate(2deg);
+  }
+}
+
+@keyframes studynest-loader-slide {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studynest-loader__mascot,
+  .studynest-loader__segment {
+    animation: none;
+  }
+}
