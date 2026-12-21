@@ -76,7 +76,7 @@ StudyNest/
 
 ### 1. Prerequisites
 
-- Node.js 22.12+ and npm
+- Node.js 26.x and npm
 - A Firebase project with **Cloud Firestore** and a service account
 - A Cloudinary account (free plan is enough)
 - An SMTP account for sending email (Gmail App Password, Brevo, Mailgun, Resend SMTP, Mailpit…)
