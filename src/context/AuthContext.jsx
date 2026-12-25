@@ -142,7 +142,7 @@ export function AuthProvider({ children }) {
       socials,
     })
     if (result.user) setUser(result.user)
-    return { emailSent: Boolean(result.emailSent) }
+    return result
   }, [])
 
   const value = useMemo(

@@ -2,7 +2,6 @@ import { Router } from 'express'
 import { FieldValue } from 'firebase-admin/firestore'
 import { requireAuth } from '../lib/auth.js'
 import { getAdminDb } from '../lib/firebaseAdmin.js'
-import { sendAccountUpdateEmail } from '../lib/mailer.js'
 import { createNotificationDoc, publicProfile, publicUser } from '../lib/users.js'
 import { validateDisplayName } from '../lib/validation.js'
 
@@ -78,15 +77,7 @@ router.patch('/me', requireAuth, async (req, res) => {
     } catch (error) {
       console.warn('[users/me] Notification failed:', error.message)
     }
-    let emailSent = true
-    try {
-      await sendAccountUpdateEmail({ to: req.user.email, name: displayName, updateType: 'profile-updated' })
-    } catch (error) {
-      emailSent = false
-      console.warn('[users/me] Account email failed:', error.message)
-    }
-
-    return res.json({ ok: true, user: publicUser(updated, req.user.uid), emailSent })
+    return res.json({ ok: true, user: publicUser(updated, req.user.uid) })
   } catch (error) {
     console.error('[users/me]', error.message)
     return res.status(500).json({ error: 'Could not update your profile.' })

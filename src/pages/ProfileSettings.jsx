@@ -133,12 +133,8 @@ export default function ProfileSettings() {
     setSaving(true)
     setFormError('')
     try {
-      const result = await updateProfileInfo(values)
-      toast.success(
-        result?.emailSent
-          ? 'Profile updated. A confirmation email is on its way.'
-          : 'Profile updated successfully.',
-      )
+      await updateProfileInfo(values)
+      toast.success('Profile updated successfully.')
     } catch (error) {
       setFormError(getErrorMessage(error, 'Could not update your profile. Please try again.'))
     } finally {
